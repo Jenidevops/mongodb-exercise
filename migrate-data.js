@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
+require('dotenv').config();
 
-// Your MongoDB Atlas connection string
-const atlasURI = "mongodb+srv://jenie:Queenmaria8055@cluster0.olw9ygd.mongodb.net/library?appName=Cluster0";
+// Your MongoDB Atlas connection string from environment variable
+const atlasURI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/library";
 
 // Book model
 const Book = mongoose.model("Book", {
